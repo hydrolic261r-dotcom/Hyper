@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7dce7"><title>For Sahin ♡</title>
+<style>
+:root{--pink:#f7dce7;--rose:#b65c7c;--ink:#392a32;--paper:#fffaf8}*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 15% 10%,#fff 0 2px,transparent 3px),linear-gradient(135deg,#f8e7ed,#f3cbd9);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+header{text-align:center;padding:42px 16px 24px} .eyebrow{letter-spacing:4px;text-transform:uppercase;font:11px Arial;color:#9a536c}
+h1{font-size:clamp(42px,9vw,76px);font-weight:400;margin:12px 0;color:#9f4968}header p{font-style:italic;color:#80566a}
+.wrap{max-width:960px;margin:auto;padding:0 16px 50px}.desk{background:#fff9f7dd;border:1px solid #fff;border-radius:24px;padding:22px;box-shadow:0 20px 60px #9a526322}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #efd5df;padding-bottom:14px;font:12px Arial;color:#9a536c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:14px;padding:24px 0}
+.tile{border:1px solid #f0d3df;background:#fffdfb;border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;transition:.2s;color:var(--ink);font:14px Arial}
+.tile:hover{transform:translateY(-4px);box-shadow:0 10px 24px #a65b7622}.tile b{display:block;font-size:30px;margin-bottom:10px}
+.panel{display:none;background:#fff;border:1px solid #f0d3df;border-radius:18px;padding:22px;margin-top:8px;line-height:1.8}.panel.active{display:block}
+.panel h2{font-weight:400;color:#a24e6c}.note{background:#fff7fa;border-left:3px solid #c87996;padding:15px;margin:12px 0}
+button,.upload{background:#a95574;color:white;border:0;border-radius:30px;padding:11px 18px;cursor:pointer;font:13px Arial}
+input[type=file]{max-width:100%;margin:12px 0}textarea{width:100%;min-height:90px;border:1px solid #e7c5d2;border-radius:12px;padding:12px;font:15px Georgia}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.photos img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+footer{text-align:center;padding:25px;color:#956176;font-style:italic;font-size:14px}
+.heart{color:#c35c82}.small{font:11px Arial;color:#9a7180}
+</style></head><body>
+<header><div class="eyebrow">a little something made with love</div><h1>Happy Birthday, Sahin <span class="heart">♡</span></h1><p>your own little corner of the universe</p></header>
+<main class="wrap"><section class="desk"><div class="top"><span>✿ SAHIN'S LITTLE WORLD</span><span>31 · 12 · 2026</span></div>
+<div class="grid">
+<button class="tile" onclick="openPanel('letter')"><b>💌</b>Open letter</button>
+<button class="tile" onclick="openPanel('reminders')"><b>🌷</b>Little reminders</button>
+<button class="tile" onclick="openPanel('memories')"><b>📷</b>Memory corner</button>
+<button class="tile" onclick="openPanel('surprise')"><b>🎀</b>A surprise</button>
+<button class="tile" onclick="openPanel('note')"><b>📝</b>Leave a note</button>
+<button class="tile" onclick="music()"><b>♫</b><span id="musicLabel">Play a tune</span></button>
+</div>
+<section id="letter" class="panel active"><h2>To Sahin,</h2>
+<p>Happy Birthday, Sahin! ♡</p>
+<p>I hope this year brings you so many reasons to smile, moments that make you proud, and people who remind you how special you are.</p>
+<p>Thank you for being you, for the little conversations, the laughs, and all the memories that make ordinary days feel a little brighter. I may not always find the perfect words, but I genuinely wish the best for you — today and always.</p>
+<p>May all the things you quietly wish for find their way to you. Keep smiling, keep shining, and never forget how much you matter.</p>
+<p>With lots of good wishes,<br><span class="heart">♡</span></p></section>
+<section id="reminders" class="panel"><h2>A few things to remember</h2><div class="note">You deserve kindness, especially from yourself.</div><div class="note">Your dreams are worth believing in.</div><div class="note">You make more moments brighter than you realise.</div><div class="note">Today is all about celebrating you. ✿</div></section>
+<section id="memories" class="panel"><h2>Memory corner</h2><p>Add photos from your device to make this page yours. (They appear only on this device.)</p><input type="file" accept="image/*" multiple onchange="addPhotos(event)"><div class="photos" id="photos"></div></section>
+<section id="surprise" class="panel"><h2>One little wish ✨</h2><p>May the next chapter of your life be full of unexpected happiness, peaceful days, exciting beginnings, and beautiful memories.</p><p style="font-size:30px;text-align:center">♡ ♡ ♡</p><button onclick="this.textContent='You are appreciated. Always. ♡'">Open your surprise</button></section>
+<section id="note" class="panel"><h2>A tiny note</h2><p>Write a little message for yourself:</p><textarea placeholder="A wish, a thought, a little dream..."></textarea></section>
+</section><footer>made especially for you <span class="heart">♡</span><br><span class="small">tap the little folders to explore</span></footer></main>
+<script>
+function openPanel(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function addPhotos(e){for(const f of e.target.files){const img=document.createElement('img');img.src=URL.createObjectURL(f);document.getElementById('photos').appendChild(img)}}
+let ctx,osc,playing=false;
+function music(){if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(playing){if(osc)osc.stop();playing=false;document.getElementById('musicLabel').textContent='Play a tune';return}
+playing=true;document.getElementById('musicLabel').textContent='Playing… tap to stop';let notes=[523.25,659.25,783.99,659.25,587.33,698.46,783.99,698.46];let i=0;
+function play(){if(!playing)return;osc=ctx.createOscillator();let gain=ctx.createGain();osc.type='sine';osc.frequency.value=notes[i++%notes.length];gain.gain.setValueAtTime(.0001,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.07,ctx.currentTime+.04);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.42);osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.44);setTimeout(play,480)}play()}
+</script></body></html>
